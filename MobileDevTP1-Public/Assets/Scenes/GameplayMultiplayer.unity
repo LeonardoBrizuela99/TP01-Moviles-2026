@@ -2487,7 +2487,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19cfa14ff3e8b3b4a8d999a49d15d33c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreScreen
-  currentTimer: 30
+  currentTimer: 800
   canva: {fileID: 1312433764}
   text: {fileID: 701345823}
   textScore: {fileID: 324544325}
