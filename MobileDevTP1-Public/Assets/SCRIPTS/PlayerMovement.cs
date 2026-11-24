@@ -74,8 +74,11 @@ public class PlayerMovement : MonoBehaviour
         Quaternion nuevaRotacion = rb.rotation * Quaternion.Euler(0f, giro, 0f);
         rb.MoveRotation(nuevaRotacion);
 
-       
-        rb.MovePosition(rb.position + nuevaRotacion * Vector3.forward * velocidadActual * Time.fixedDeltaTime);
+
+        //rb.MovePosition(rb.position + nuevaRotacion * Vector3.forward * velocidadActual * Time.fixedDeltaTime);
+        Vector3 velocidadDeseada = nuevaRotacion * Vector3.forward * velocidadActual;
+        velocidadDeseada.y = rb.linearVelocity.y;
+        rb.linearVelocity = velocidadDeseada;
     }
 
     private void OnMove(InputValue action)
