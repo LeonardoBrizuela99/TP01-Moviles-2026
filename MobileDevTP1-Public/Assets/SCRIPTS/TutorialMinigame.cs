@@ -10,10 +10,13 @@ public class TutorialMinigame : MonoBehaviour
     [SerializeField] private float money = 0;
     [SerializeField] private bool isCorrect;
     [SerializeField] private int steps = 0;
+    [SerializeField] private int stepsBags = 0;
     [SerializeField] private Animator animator;
+    [SerializeField] private Animator animatorBag;
     [SerializeField] private PedalButton botonIzquierda;
     [SerializeField] private PedalButton botonAbajo;
     [SerializeField] private PedalButton botonDerecha;
+    [SerializeField] private PedalButton botonArriba;
     [SerializeField] private float delayAfterFinish = 1.5f;
     [SerializeField] private string fallbackScene = "Gameplay";
 
@@ -42,28 +45,47 @@ public class TutorialMinigame : MonoBehaviour
         playerMovement = new Vector2(x, y);
 #endif
 
-        if (playerMovement.x < 0 && steps == 0)
+        if (playerMovement.y > 0 && steps == 0)
+        {
+            Debug.Log("up");
+            steps=1;
+            stepsBags=1;
+            animator.SetInteger("Steps", 1);
+            animatorBag.SetInteger("stepsBags",1);
+            Debug.Log(steps);
+            Debug.Log(stepsBags);
+        }
+        if (playerMovement.x < 0 && steps == 1)
         {
             Debug.Log("left");
-            steps++;
-            animator.SetInteger("Steps", 1);
+            steps=2;
+            stepsBags=2;
+            
+            animatorBag.SetInteger("stepsBags", 2);
             Debug.Log(steps);
+            Debug.Log(stepsBags); 
         }
-        if (playerMovement.x > 0 && steps == 2)
+        if (playerMovement.x > 0 && steps == 3)
         {
             Debug.Log("right");
-            steps++;
+            steps=4;
+            stepsBags=4;
+           
             animator.SetInteger("Steps", 3);
+            animatorBag.SetInteger("stepsBags", 3);
             Debug.Log(steps);
+            Debug.Log(stepsBags);
         }
-        if (playerMovement.y < 0 && steps == 1)
+        if (playerMovement.y < 0 && steps == 2)
         {
             Debug.Log("Down");
-            steps++;
-            animator.SetInteger("Steps", 2);
+            steps=3;
+            stepsBags=3;
+            animatorBag.SetInteger("stepsBags", 4);
+            Debug.Log(stepsBags);
             Debug.Log(steps);
         }
-        if (steps == 3)
+        if (steps == 4)
         {
             
             finished = true;
@@ -81,6 +103,7 @@ public class TutorialMinigame : MonoBehaviour
 
     private void SetButtons(bool active)
     {
+        if (botonArriba != null) botonDerecha.gameObject.SetActive(active);
         if (botonIzquierda != null) botonIzquierda.gameObject.SetActive(active);
         if (botonAbajo != null) botonAbajo.gameObject.SetActive(active);
         if (botonDerecha != null) botonDerecha.gameObject.SetActive(active);
