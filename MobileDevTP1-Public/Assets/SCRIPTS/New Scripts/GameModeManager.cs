@@ -8,7 +8,7 @@ public class GameModeManager : MonoBehaviour
     public enum Mode { Single, Multi }
     public Mode CurrentMode { get; private set; } = Mode.Single;
 
-   
+
     public bool TutorialDone { get; private set; } = false;
 
     [SerializeField] private string menuSceneName = "Menu";
@@ -32,7 +32,7 @@ public class GameModeManager : MonoBehaviour
         CurrentMode = mode;
     }
 
- 
+
     public void StartGame()
     {
         if (!TutorialDone)
@@ -45,17 +45,17 @@ public class GameModeManager : MonoBehaviour
         }
     }
 
-    
+
     public void FinishTutorial()
     {
         TutorialDone = true;
         LoadGameScene();
     }
 
-  
+
     public void LoadMenu()
     {
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
         SceneManager.LoadScene(menuSceneName);
     }
 
@@ -63,5 +63,12 @@ public class GameModeManager : MonoBehaviour
     {
         string scene = CurrentMode == Mode.Single ? singleSceneName : multiSceneName;
         SceneManager.LoadScene(scene);
+    }
+
+    public DifficultyData CurrentDifficulty { get; private set; }
+
+    public void SetDifficulty(DifficultyData difficulty)
+    {
+        CurrentDifficulty = difficulty;
     }
 }
