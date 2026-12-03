@@ -19,6 +19,8 @@ public class TutorialMinigame : MonoBehaviour
     [SerializeField] private PedalButton botonArriba;
     [SerializeField] private float delayAfterFinish = 1.5f;
     [SerializeField] private string fallbackScene = "Gameplay";
+   
+   
 
     private bool finished = false;
 
@@ -26,15 +28,16 @@ public class TutorialMinigame : MonoBehaviour
     void Start()
     {
         bool isCorrect = false;
+        Debug.Log(PlayerPrefs.GetInt("playerCount"));
 
-       
+
 #if ANDROID_BUILD
         SetButtons(true);
 #else
         SetButtons(false);
 #endif
     }
-
+   
     void Update()
     {
         if (finished) return;
@@ -48,46 +51,46 @@ public class TutorialMinigame : MonoBehaviour
         if (playerMovement.y > 0 && steps == 0)
         {
             Debug.Log("up");
-            steps=1;
-            stepsBags=1;
+            steps = 1;
+            stepsBags = 1;
             animator.SetInteger("Steps", 1);
-            animatorBag.SetInteger("stepsBags",1);
+            animatorBag.SetInteger("stepsBags", 1);
             Debug.Log(steps);
             Debug.Log(stepsBags);
         }
         if (playerMovement.x < 0 && steps == 1)
         {
             Debug.Log("left");
-            steps=2;
-            stepsBags=2;
-            
+            steps = 2;
+            stepsBags = 2;
+
             animatorBag.SetInteger("stepsBags", 2);
             Debug.Log(steps);
-            Debug.Log(stepsBags); 
+            Debug.Log(stepsBags);
         }
         if (playerMovement.x > 0 && steps == 3)
         {
             Debug.Log("right");
-            steps=4;
-            stepsBags=4;
-           
+            steps = 4;
+            stepsBags = 4;
+
             animator.SetInteger("Steps", 3);
-            animatorBag.SetInteger("stepsBags", 3);
+            animatorBag.SetInteger("stepsBags", 4);
             Debug.Log(steps);
             Debug.Log(stepsBags);
         }
         if (playerMovement.y < 0 && steps == 2)
         {
             Debug.Log("Down");
-            steps=3;
-            stepsBags=3;
-            animatorBag.SetInteger("stepsBags", 4);
+            steps = 3;
+            stepsBags = 3;
+            animatorBag.SetInteger("stepsBags", 3);
             Debug.Log(stepsBags);
             Debug.Log(steps);
         }
         if (steps == 4)
         {
-            
+
             finished = true;
             StartCoroutine(FinishTutorial());
         }
@@ -111,7 +114,7 @@ public class TutorialMinigame : MonoBehaviour
 
     private IEnumerator FinishTutorial()
     {
-       
+
         yield return new WaitForSeconds(delayAfterFinish);
 
         if (GameModeManager.Instance != null)
@@ -120,7 +123,7 @@ public class TutorialMinigame : MonoBehaviour
         }
         else
         {
-           
+
             SceneManager.LoadScene(fallbackScene);
         }
     }

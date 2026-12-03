@@ -1,3 +1,4 @@
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +11,8 @@ public class MainMenu : MonoBehaviour
 
     public void PlaySingle()
     {
+        PlayerPrefs.SetInt("playerCount", 1);
+       // PlayerPrefs.GetInt(KeyName);
         if (GameModeManager.Instance != null)
         {
             GameModeManager.Instance.SetMode(GameModeManager.Mode.Single);
@@ -23,6 +26,8 @@ public class MainMenu : MonoBehaviour
 
     public void PlayMulti()
     {
+        PlayerPrefs.SetInt("playerCount", 2);
+
         if (GameModeManager.Instance != null)
         {
             GameModeManager.Instance.SetMode(GameModeManager.Mode.Multi);
