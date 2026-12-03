@@ -10,6 +10,8 @@ public class TutorialConfig : MonoBehaviour
     [SerializeField] private Camera player2Cam;
     [SerializeField] private TutorialMinigame minigameP1;
     [SerializeField] private TutorialMinigame minigameP2;
+    [SerializeField] private RectTransform botonesP1;
+    [SerializeField] private RectTransform botonesP2;
 
     private bool multi;
     private bool done;
@@ -26,6 +28,7 @@ public class TutorialConfig : MonoBehaviour
             multi = false;
             ParentPlayer1.SetActive(true);
             ParentPlayer2.SetActive(false);
+            AnchorButtons(botonesP1, 0.5f);
         }
         else
         {
@@ -35,7 +38,23 @@ public class TutorialConfig : MonoBehaviour
 
             player1Cam.rect = new Rect(0, 0, 0.5f, 1);
             player2Cam.rect = new Rect(0.5f, 0, 0.5f, 1);
+
+            AnchorButtons(botonesP1, 0.25f);
+            AnchorButtons(botonesP2, 0.75f);
         }
+    }
+
+    private void AnchorButtons(RectTransform buttons, float overlayX)
+    {
+        if (buttons == null) return;
+
+        Canvas canvas = buttons.GetComponentInParent<Canvas>();
+        bool overlay = canvas != null && canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay;
+        float x = overlay ? overlayX : 0.5f;
+
+        buttons.anchorMin = new Vector2(x, 0f);
+        buttons.anchorMax = new Vector2(x, 0f);
+        buttons.anchoredPosition = Vector2.zero;
     }
 
     private void Update()

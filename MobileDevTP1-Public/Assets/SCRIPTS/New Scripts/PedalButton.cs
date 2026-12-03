@@ -8,6 +8,7 @@ public class PedalButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public void OnPointerDown(PointerEventData eventData)
     {
         Pressed = true;
+       
     }
 
     public void OnPointerUp(PointerEventData eventData)

@@ -14,12 +14,23 @@ public class BankMinigame : MonoBehaviour
     [SerializeField] private PedalButton botonAbajo;
     [SerializeField] private PedalButton botonDerecha;
 
-
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private string actionName = "Step";
+    [SerializeField] private bool findButtonsInChildren = true;
 
     private InputAction stepAction;
     private bool closed = false;
+
+    void Awake()
+    {
+        if (!findButtonsInChildren) return;
+        foreach (PedalButton button in GetComponentsInChildren<PedalButton>(true))
+        {
+            if (button.name == "BotonIzquierda") botonIzquierda = button;
+            if (button.name == "BotonAbajo") botonAbajo = button;
+            if (button.name == "BotonDerecha") botonDerecha = button;
+        }
+    }
 
     void Start()
     {
@@ -85,7 +96,6 @@ public class BankMinigame : MonoBehaviour
             GameEvents.current.OnMinigameTriggerExit(truck);
         }
     }
-
 
     private void OnStep(InputValue action)
     {
