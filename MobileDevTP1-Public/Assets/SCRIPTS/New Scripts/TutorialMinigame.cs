@@ -19,10 +19,10 @@ public class TutorialMinigame : MonoBehaviour
     [SerializeField] private PedalButton botonArriba;
     [SerializeField] private float delayAfterFinish = 1.5f;
     [SerializeField] private string fallbackScene = "Gameplay";
-   
-   
 
     private bool finished = false;
+
+    public bool IsFinished => finished;
 
 
     void Start()
@@ -37,14 +37,14 @@ public class TutorialMinigame : MonoBehaviour
         SetButtons(false);
 #endif
     }
-   
+
     void Update()
     {
         if (finished) return;
 
 #if ANDROID_BUILD
         float x = (botonDerecha.Pressed ? 1f : 0f) - (botonIzquierda.Pressed ? 1f : 0f);
-        float y = botonAbajo.Pressed ? -1f : 0f;
+        float y = ((botonArriba != null && botonArriba.Pressed) ? 1f : 0f) - (botonAbajo.Pressed ? 1f : 0f);
         playerMovement = new Vector2(x, y);
 #endif
 
@@ -90,9 +90,7 @@ public class TutorialMinigame : MonoBehaviour
         }
         if (steps == 4)
         {
-
             finished = true;
-            StartCoroutine(FinishTutorial());
         }
     }
 
@@ -101,15 +99,19 @@ public class TutorialMinigame : MonoBehaviour
     {
         Vector2 value = action.Get<Vector2>();
         playerMovement = value;
-        // Debug.Log(value);
     }
 
     private void SetButtons(bool active)
     {
-        if (botonArriba != null) botonDerecha.gameObject.SetActive(active);
+        if (botonArriba != null) botonArriba.gameObject.SetActive(active);
         if (botonIzquierda != null) botonIzquierda.gameObject.SetActive(active);
         if (botonAbajo != null) botonAbajo.gameObject.SetActive(active);
         if (botonDerecha != null) botonDerecha.gameObject.SetActive(active);
+    }
+
+    public void StartFinish()
+    {
+        StartCoroutine(FinishTutorial());
     }
 
     private IEnumerator FinishTutorial()

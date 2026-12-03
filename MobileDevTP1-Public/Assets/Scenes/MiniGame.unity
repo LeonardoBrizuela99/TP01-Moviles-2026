@@ -544,7 +544,7 @@ PrefabInstance:
     - target: {fileID: 3772964113005038261, guid: d6bed5ba87725344cb90f500c715bd95,
         type: 3}
       propertyPath: m_DefaultControlScheme
-      value: Jugador1
+      value: Jugador2
       objectReference: {fileID: 0}
     - target: {fileID: 4281706851245716955, guid: d6bed5ba87725344cb90f500c715bd95,
         type: 3}
@@ -659,6 +659,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 216095453}
+    - targetCorrespondingSourceObject: {fileID: 1207596687614996693, guid: d6bed5ba87725344cb90f500c715bd95,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 216095458}
   m_SourcePrefab: {fileID: 100100000, guid: d6bed5ba87725344cb90f500c715bd95, type: 3}
 --- !u!4 &216095447 stripped
 Transform:
@@ -731,14 +735,27 @@ MonoBehaviour:
   isCorrect: 0
   steps: 0
   stepsBags: 0
-  animator: {fileID: 2108970640}
-  animatorBag: {fileID: 184933552}
+  animator: {fileID: 1667473861}
+  animatorBag: {fileID: 1723857656}
   botonIzquierda: {fileID: 216095451}
   botonAbajo: {fileID: 216095449}
   botonDerecha: {fileID: 216095450}
   botonArriba: {fileID: 400811610}
   delayAfterFinish: 1.5
   fallbackScene: Gameplay
+--- !u!114 &216095458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216095452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7967bf3851eeccf46a24c7e26ff52d3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AssignKeyboard
+  controlScheme: Jugador2
 --- !u!1 &259721198
 GameObject:
   m_ObjectHideFlags: 0
@@ -773,6 +790,8 @@ MonoBehaviour:
   ParentPlayer2: {fileID: 298985822}
   player1Cam: {fileID: 1604440394660199729}
   player2Cam: {fileID: 585807207}
+  minigameP1: {fileID: 1144048586}
+  minigameP2: {fileID: 216095453}
 --- !u!4 &259721200
 Transform:
   m_ObjectHideFlags: 0
