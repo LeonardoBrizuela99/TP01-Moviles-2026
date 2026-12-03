@@ -29,11 +29,10 @@ public class PlayerMovement : MonoBehaviour
                 Debug.Log(moneycount);
             }
         }
-
     }
+
     void Start()
     {
-
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 #if ANDROID_BUILD
@@ -49,8 +48,6 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-
-      
 #if ANDROID_BUILD
         float gas = botonGas.Pressed ? 1f : 0f;
         float freno = botonFreno.Pressed ? -1f : 0f;
@@ -58,24 +55,26 @@ public class PlayerMovement : MonoBehaviour
 #else
         direccionMovimiento = new Vector3(playerMovement.x, 0f, playerMovement.y);
 #endif
-
     }
 
     void FixedUpdate()
     {
-       
+        float velocidadReal = Vector3.Dot(rb.linearVelocity, rb.transform.forward);
+        if (Mathf.Abs(velocidadReal) < Mathf.Abs(velocidadActual))
+        {
+            velocidadActual = velocidadReal;
+        }
+
         float objetivo = direccionMovimiento.z * velocidad;
         if (direccionMovimiento.z < 0f) objetivo *= 0.5f;
         float cambio = direccionMovimiento.z == 0f ? desaceleracion : aceleracion;
         velocidadActual = Mathf.MoveTowards(velocidadActual, objetivo, cambio * Time.fixedDeltaTime);
 
-       
         float giro = direccionMovimiento.x * velocidadGiro * Mathf.Clamp(velocidadActual / velocidad, -1f, 1f) * Time.fixedDeltaTime;
         Quaternion nuevaRotacion = rb.rotation * Quaternion.Euler(0f, giro, 0f);
+        rb.angularVelocity = Vector3.zero;
         rb.MoveRotation(nuevaRotacion);
 
-
-        //rb.MovePosition(rb.position + nuevaRotacion * Vector3.forward * velocidadActual * Time.fixedDeltaTime);
         Vector3 velocidadDeseada = nuevaRotacion * Vector3.forward * velocidadActual;
         velocidadDeseada.y = rb.linearVelocity.y;
         rb.linearVelocity = velocidadDeseada;
@@ -85,6 +84,5 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 value = action.Get<Vector2>();
         playerMovement = value;
-        // Debug.Log(value);
     }
 }

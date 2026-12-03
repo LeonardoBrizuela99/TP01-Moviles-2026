@@ -293,10 +293,26 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 1.4739048
       objectReference: {fileID: 0}
+    - target: {fileID: 6062628059649565728, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: 7f0512133037db14ba40547de048d045,
+        type: 2}
     - target: {fileID: 8134250532753497365, guid: 0c338c4c80f24184fa0219d0d27fd549,
         type: 3}
       propertyPath: m_Name
       value: player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8755997806910348450, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8755997806910348450, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      propertyPath: m_AngularDamping
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8755997806910348450, guid: 0c338c4c80f24184fa0219d0d27fd549,
         type: 3}
