@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyData
   displayName: Hard
   bagsMove: 1
-  bagSpeed: 3
+  bagSpeed: 6
   bagDistance: 6
   obstacleCount: 6
