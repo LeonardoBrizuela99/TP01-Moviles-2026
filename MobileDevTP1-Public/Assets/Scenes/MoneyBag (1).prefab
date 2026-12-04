@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2396542970424078323}
   - component: {fileID: 5614099998599601563}
   - component: {fileID: 443441094402155987}
+  - component: {fileID: -1923584801743521901}
   m_Layer: 0
   m_Name: MoneyBag (1)
   m_TagString: MoneyBag
@@ -127,3 +128,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b97ed29849d94854d9cf609d28686ffa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &-1923584801743521901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964966101279356604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 746f0511c26c8f344b1685f9f85b40e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSound
+  clip: {fileID: 8300000, guid: 10ad187b8b3b16d469f86a2f878c0de3, type: 3}
+  volume: 1
+  requiredTag: 
+  cooldown: 0.2

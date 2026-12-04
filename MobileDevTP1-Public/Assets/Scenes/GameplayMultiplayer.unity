@@ -511,6 +511,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 267851618}
+    - targetCorrespondingSourceObject: {fileID: 8134250532753497365, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 267851623}
   m_SourcePrefab: {fileID: 100100000, guid: 0c338c4c80f24184fa0219d0d27fd549, type: 3}
 --- !u!1001 &85030047
 PrefabInstance:
@@ -740,6 +744,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AssignKeyboard
   controlScheme: Jugador1
+--- !u!114 &267851623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267851612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 746f0511c26c8f344b1685f9f85b40e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSound
+  clip: {fileID: 8300000, guid: 10ad187b8b3b16d469f86a2f878c0de3, type: 3}
+  volume: 1
+  requiredTag: MoneyBag
+  cooldown: 0.2
 --- !u!1001 &300493390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1819,6 +1839,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AssignKeyboard
   controlScheme: Jugador2
+--- !u!114 &672270965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672270954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 746f0511c26c8f344b1685f9f85b40e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSound
+  clip: {fileID: 8300000, guid: 10ad187b8b3b16d469f86a2f878c0de3, type: 3}
+  volume: 1
+  requiredTag: MoneyBag
+  cooldown: 0.2
 --- !u!1001 &694339310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4656,6 +4692,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 672270960}
+    - targetCorrespondingSourceObject: {fileID: 8134250532753497365, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 672270965}
   m_SourcePrefab: {fileID: 100100000, guid: 0c338c4c80f24184fa0219d0d27fd549, type: 3}
 --- !u!114 &1919759398 stripped
 MonoBehaviour:
