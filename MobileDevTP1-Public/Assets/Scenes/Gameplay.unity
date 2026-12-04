@@ -4427,31 +4427,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bank (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 6590594941073397733, guid: 3297edab03d94654583fd67ffcd88519,
-        type: 3}
-      propertyPath: m_Size.x
-      value: 13.615606
-      objectReference: {fileID: 0}
-    - target: {fileID: 6590594941073397733, guid: 3297edab03d94654583fd67ffcd88519,
-        type: 3}
-      propertyPath: m_Size.z
-      value: 21.930481
-      objectReference: {fileID: 0}
-    - target: {fileID: 6590594941073397733, guid: 3297edab03d94654583fd67ffcd88519,
-        type: 3}
-      propertyPath: m_Center.x
-      value: -2.6250582
-      objectReference: {fileID: 0}
-    - target: {fileID: 6590594941073397733, guid: 3297edab03d94654583fd67ffcd88519,
-        type: 3}
-      propertyPath: m_Center.z
-      value: 3.5174866
-      objectReference: {fileID: 0}
-    - target: {fileID: 6590594941073397733, guid: 3297edab03d94654583fd67ffcd88519,
-        type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7873770535706829826, guid: 3297edab03d94654583fd67ffcd88519,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -4505,30 +4480,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 643661784164423024, guid: 3297edab03d94654583fd67ffcd88519,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1328130039}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3297edab03d94654583fd67ffcd88519, type: 3}
---- !u!1 &1328130038 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 643661784164423024, guid: 3297edab03d94654583fd67ffcd88519,
-    type: 3}
-  m_PrefabInstance: {fileID: 1328130037}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1328130039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328130038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dcd04fbf08b39194a933f82f93f89f00, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TriggerArea
 --- !u!1 &1356251459
 GameObject:
   m_ObjectHideFlags: 0
