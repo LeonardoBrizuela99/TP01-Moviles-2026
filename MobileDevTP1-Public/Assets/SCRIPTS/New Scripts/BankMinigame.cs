@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class BankMinigame : MonoBehaviour
 {
@@ -18,11 +19,22 @@ public class BankMinigame : MonoBehaviour
     [SerializeField] private string actionName = "Step";
     [SerializeField] private bool findButtonsInChildren = true;
 
+    [SerializeField] private Graphic[] stepGraphics;
+    [SerializeField] private Color doneColor = Color.green;
+    [SerializeField] private int pointsPerBag = 100;
+
     private InputAction stepAction;
     private bool closed = false;
+    private Color[] normalColors;
 
     void Awake()
     {
+        normalColors = new Color[stepGraphics.Length];
+        for (int i = 0; i < stepGraphics.Length; i++)
+        {
+            if (stepGraphics[i] != null) normalColors[i] = stepGraphics[i].color;
+        }
+
         if (!findButtonsInChildren) return;
         foreach (PedalButton button in GetComponentsInChildren<PedalButton>(true))
         {
@@ -49,10 +61,16 @@ public class BankMinigame : MonoBehaviour
     {
         closed = false;
         steps = 0;
+        ResetColors();
         if (animator != null) animator.SetInteger("Steps", 0);
 
         if (playerInput != null)
             stepAction = playerInput.actions.FindAction(actionName);
+    }
+
+    void OnDisable()
+    {
+        ResetColors();
     }
 
     void Update()
@@ -71,18 +89,22 @@ public class BankMinigame : MonoBehaviour
             if (playerMovement.x < 0 && steps == 0)
             {
                 steps++;
+                SetDone(0);
                 animator.SetInteger("Steps", 1);
             }
             if (playerMovement.y < 0 && steps == 1)
             {
                 steps++;
+                SetDone(1);
                 animator.SetInteger("Steps", 2);
             }
             if (playerMovement.x > 0 && steps == 2)
             {
                 steps++;
+                SetDone(2);
                 animator.SetInteger("Steps", 3);
                 truck.moneycount--;
+                truck.money += pointsPerBag;
             }
             if (steps == 3)
             {
@@ -102,10 +124,26 @@ public class BankMinigame : MonoBehaviour
         playerMovement = action.Get<Vector2>();
     }
 
+    private void SetDone(int index)
+    {
+        if (index < stepGraphics.Length && stepGraphics[index] != null)
+            stepGraphics[index].color = doneColor;
+    }
+
+    private void ResetColors()
+    {
+        if (normalColors == null) return;
+        for (int i = 0; i < stepGraphics.Length; i++)
+        {
+            if (stepGraphics[i] != null) stepGraphics[i].color = normalColors[i];
+        }
+    }
+
     private IEnumerator WaitForReset()
     {
         yield return new WaitForSeconds(1.0f);
         animator.SetInteger("Steps", 0);
         steps = 0;
+        ResetColors();
     }
 }

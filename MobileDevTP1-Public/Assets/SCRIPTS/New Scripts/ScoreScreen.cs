@@ -9,6 +9,7 @@ public class ScoreScreen : MonoBehaviour
     [SerializeField] public TextMeshProUGUI textP2;
     [SerializeField] public TextMeshProUGUI textScore;
     [SerializeField] private PlayerMovement truck;
+    [SerializeField] private PlayerMovement truckP2;
 
     private bool finished = false;
 
@@ -23,7 +24,10 @@ public class ScoreScreen : MonoBehaviour
         if (currentTimer < 0)
         {
             canva.SetActive(true);
-            textScore.text = ("Score:") + truck.money.ToString();
+            if (truckP2 != null)
+                textScore.text = "P1: " + truck.money.ToString() + "\nP2: " + truckP2.money.ToString();
+            else
+                textScore.text = ("Score:") + truck.money.ToString();
 
             if (!finished)
             {

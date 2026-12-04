@@ -24,7 +24,6 @@ public class PlayerMovement : MonoBehaviour
             if (other.tag == "MoneyBag")
             {
                 moneycount++;
-                money += 100;
                 Debug.Log(money);
                 Debug.Log(moneycount);
             }
