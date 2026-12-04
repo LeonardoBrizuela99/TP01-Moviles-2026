@@ -50,7 +50,7 @@ public class ReturnToMenu : MonoBehaviour
         {
         
             Time.timeScale = 1f;
-            SceneManager.LoadScene(menuSceneName);
+            SceneLoader.Load(menuSceneName);
         }
     }
 }

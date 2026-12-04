@@ -16,7 +16,7 @@ public class SplashScreen : MonoBehaviour
         yield return Fade(0f, 1f, fadeInTime);
         yield return new WaitForSeconds(holdTime);
         yield return Fade(1f, 0f, fadeOutTime);
-        SceneManager.LoadScene(nextScene);
+        SceneLoader.Load(nextScene);
     }
 
     private IEnumerator Fade(float from, float to, float duration)

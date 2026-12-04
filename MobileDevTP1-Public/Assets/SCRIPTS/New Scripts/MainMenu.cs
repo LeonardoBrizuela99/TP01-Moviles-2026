@@ -20,7 +20,7 @@ public class MainMenu : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadScene(singleSceneName);
+            SceneLoader.Load(singleSceneName);
         }
     }
 
@@ -35,7 +35,7 @@ public class MainMenu : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadScene(multiSceneName);
+            SceneLoader.Load(multiSceneName);
         }
     }
 

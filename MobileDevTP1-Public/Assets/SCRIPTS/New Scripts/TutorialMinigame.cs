@@ -126,7 +126,7 @@ public class TutorialMinigame : MonoBehaviour
         else
         {
 
-            SceneManager.LoadScene(fallbackScene);
+            SceneLoader.Load(fallbackScene);
         }
     }
 

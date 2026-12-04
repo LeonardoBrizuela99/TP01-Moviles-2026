@@ -47,13 +47,13 @@ public class PauseMenu : MonoBehaviour
     public void Restart()
     {
         ResetState();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneLoader.Load(SceneManager.GetActiveScene().name);
     }
 
     public void GoToMenu()
     {
         ResetState();
-        SceneManager.LoadScene(menuScene);
+        SceneLoader.Load(menuScene);
     }
 
     private void ResetState()

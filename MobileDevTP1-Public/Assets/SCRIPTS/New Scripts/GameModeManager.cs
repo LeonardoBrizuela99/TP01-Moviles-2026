@@ -37,7 +37,7 @@ public class GameModeManager : MonoBehaviour
     {
         if (!TutorialDone)
         {
-            SceneManager.LoadScene(tutorialSceneName);
+            SceneLoader.Load(tutorialSceneName);
         }
         else
         {
@@ -56,13 +56,13 @@ public class GameModeManager : MonoBehaviour
     public void LoadMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(menuSceneName);
+        SceneLoader.Load(menuSceneName);
     }
 
     private void LoadGameScene()
     {
         string scene = CurrentMode == Mode.Single ? singleSceneName : multiSceneName;
-        SceneManager.LoadScene(scene);
+        SceneLoader.Load(scene);
     }
 
     public DifficultyData CurrentDifficulty { get; private set; }

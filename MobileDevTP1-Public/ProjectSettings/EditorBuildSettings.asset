@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu.unity
     guid: 4205404151a1231469a1c7e2909c73db
   - enabled: 1
+    path: Assets/Scenes/Loading.unity
+    guid: 031e3af1b2cce13468555bcc2caf4a5e
+  - enabled: 1
     path: Assets/Scenes/MiniGame.unity
     guid: b6f33d0a5f83ec24c8ac3005b75da0b5
   - enabled: 1
