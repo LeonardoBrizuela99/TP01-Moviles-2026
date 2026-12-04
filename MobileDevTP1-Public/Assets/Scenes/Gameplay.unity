@@ -422,6 +422,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1121461044538921453, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1121461044538921453, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      propertyPath: m_fontSizeBase
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 1819983070843044820, guid: 0c338c4c80f24184fa0219d0d27fd549,
         type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -522,6 +532,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5468070795665708641, guid: 0c338c4c80f24184fa0219d0d27fd549,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 6062628059649565728, guid: 0c338c4c80f24184fa0219d0d27fd549,
         type: 3}
@@ -4004,6 +4019,7 @@ MonoBehaviour:
   textScore: {fileID: 324544325}
   truck: {fileID: 267851613}
   truckP2: {fileID: 0}
+  pauseButton: {fileID: 1300724994}
 --- !u!4 &1221659818
 Transform:
   m_ObjectHideFlags: 0

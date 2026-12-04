@@ -10,6 +10,7 @@ public class ScoreScreen : MonoBehaviour
     [SerializeField] public TextMeshProUGUI textScore;
     [SerializeField] private PlayerMovement truck;
     [SerializeField] private PlayerMovement truckP2;
+    [SerializeField] private GameObject pauseButton;
 
     private bool finished = false;
 
@@ -24,10 +25,8 @@ public class ScoreScreen : MonoBehaviour
         if (currentTimer < 0)
         {
             canva.SetActive(true);
-            if (truckP2 != null)
-                textScore.text = "P1: " + truck.money.ToString() + "\nP2: " + truckP2.money.ToString();
-            else
-                textScore.text = ("Score:") + truck.money.ToString();
+            if (pauseButton != null) pauseButton.SetActive(false);
+            textScore.text = BuildScoreText();
 
             if (!finished)
             {
@@ -35,5 +34,19 @@ public class ScoreScreen : MonoBehaviour
                 GameEvents.current.OnScoreScreenEnter();
             }
         }
+    }
+
+    private string BuildScoreText()
+    {
+        int scoreP1 = Mathf.RoundToInt(truck.money);
+        if (truckP2 == null) return "Score: " + scoreP1;
+
+        int scoreP2 = Mathf.RoundToInt(truckP2.money);
+        string result;
+        if (scoreP1 > scoreP2) result = "P1 wins!";
+        else if (scoreP2 > scoreP1) result = "P2 wins!";
+        else result = "It's a draw!";
+
+        return "Score P1: " + scoreP1 + "\nScore P2: " + scoreP2 + "\n" + result;
     }
 }
