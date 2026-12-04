@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-
 public class TriggerArea : MonoBehaviour
 {
 
@@ -10,6 +9,7 @@ public class TriggerArea : MonoBehaviour
     {
         PlayerMovement player = other.GetComponentInParent<PlayerMovement>();
         if (player == null) return;
+        if (player.moneycount <= 0) return;
 
         GameEvents.current.OnMinigameTriggerEnter(player);
     }
