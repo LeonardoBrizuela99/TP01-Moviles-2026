@@ -2886,7 +2886,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6818289264921519031, guid: d6bed5ba87725344cb90f500c715bd95,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 863241559}
   m_SourcePrefab: {fileID: 100100000, guid: d6bed5ba87725344cb90f500c715bd95, type: 3}
 --- !u!4 &694339311 stripped
 Transform:
@@ -3296,6 +3300,24 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bdb149c786faaa6458b204dbbdc5fd60, type: 3}
+--- !u!1 &863241558 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6818289264921519031, guid: d6bed5ba87725344cb90f500c715bd95,
+    type: 3}
+  m_PrefabInstance: {fileID: 694339310}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &863241559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863241558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e674bcd9b40ec468f910fdfaeb2f93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AndroidOnly
 --- !u!1 &906578382
 GameObject:
   m_ObjectHideFlags: 0
